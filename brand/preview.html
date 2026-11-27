@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo Preview — Government Workflow Portfolio</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#eef1f6;color:#1c2534}
+h1{font-size:20px;margin:16px 24px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;padding:0 24px 24px}
+.card{background:#fff;border-radius:14px;padding:12px;display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center}
+.dark{background:#0f172a;border-radius:10px;padding:12px;margin-top:8px}
+.sizes{display:flex;gap:10px;align-items:end;margin-top:8px}
+img.logo{width:100%;height:auto;display:block}
+</style></head><body>
+<h1>Logo set — 10 aplikasi (SVG, teks sudah jadi path)</h1>
+<div class="grid" id="grid"></div>
+<script>
+const slugs=['01-simpeg-lite','02-laporwarga','03-satudata-daerah','04-arsipdigital','05-desahub','06-rencanakita','07-geopelayanan','08-asetku','09-antrianpintar','10-kinerjaku'];
+document.getElementById('grid').innerHTML=slugs.map(s=>`<div class="card"><div><img src="logos/${s}/icon.svg" width="90" alt="">
+<div class="sizes"><img src="logos/${s}/icon.svg" width="48"><img src="logos/${s}/icon.svg" width="32"><img src="logos/${s}/icon.svg" width="16"></div></div>
+<div><img class="logo" src="logos/${s}/logo.svg" alt=""><div class="dark"><img class="logo" src="logos/${s}/logo-on-dark.svg" alt=""></div></div></div>`).join('');
+</script></body></html>

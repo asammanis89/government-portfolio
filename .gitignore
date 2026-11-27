@@ -1,0 +1,7 @@
+# Each project in projects/ is its own git repository.
+/projects/*/
+# Local tooling (portable PHP, MariaDB test data) and editor/agent settings
+/.tools/
+/.claude/
+node_modules/
+*.log

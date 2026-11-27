@@ -1,0 +1,105 @@
+# Progress Log
+
+Newest entries at the bottom. Each entry: what was done, what was verified, what is next.
+This file is the resume point for any future session.
+
+## 2026-11-27 — Session 1
+
+### Environment audit
+- Workspace was empty (session folder created by the Claude desktop app).
+- System PHP 8.0.30 (XAMPP) too old for Laravel 13. With user approval, downloaded portable
+  PHP 8.4.28 NTS x64 (`php-8.4.28-nts-Win32-vs17-x64.zip`, 33.74 MB) from `downloads.php.net`,
+  SHA256 verified (`c1f92805…ac1ed`), extracted to `.tools/php84`, `php.ini` from `php.ini-development`
+  with curl, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, pdo_sqlite, sqlite3, zip, sodium, exif enabled.
+- Composer 2.7.6, Node 22.19, npm 10.9, Python 3.12, Git 2.55 available. Docker daemon off. No `gh` CLI.
+- Hosting: user has Spacefast team. Docs reviewed — no PHP/Laravel runtime documented. See `DEPLOYMENT_TRACKER.md`.
+
+### Planning
+- Created master docs: PORTFOLIO_MASTER, PROJECT_REGISTRY, ROADMAP, PROGRESS_LOG, DEVELOPMENT_STANDARDS,
+  SECURITY_STANDARDS, DEPLOYMENT_TRACKER.
+- Library research for SIMPEG Lite (Packagist API, 2026-11-27):
+  laravel/framework 13.44.1 (MIT, PHP ^8.3), maatwebsite/excel 4.0.7 (MIT, Laravel 12/13),
+  barryvdh/laravel-dompdf 3.1.2 (MIT), spatie/laravel-activitylog 5.1.5 (MIT, **PHP ^8.4** → not used, own audit table instead),
+  spatie/laravel-permission 8.5.1 (MIT → not needed for 3 fixed roles).
+
+### Blockers found and fixed
+- Portable PHP had no CA bundle → Composer TLS error `self-signed certificate in certificate chain`.
+  Fix: copied Git for Windows CA bundle to `.tools/php84/extras/ssl/cacert.pem`; `php.ini` reads it via
+  `${PHP_CA_BUNDLE}`, which `.tools/env.sh` exports (portable if the folder moves).
+- First `composer create-project` hung in `unzip` (>300 s) inside the very long temporary session path
+  (risk of Windows 260-char MAX_PATH). Decision with user: move the whole portfolio to **`D:\government-portfolio`**.
+
+### Resume point
+- Next: `cd D:\government-portfolio`, `source .tools/env.sh`, then
+  `composer create-project laravel/laravel projects/01-simpeg-lite "^13.0"` (folder exists and is empty — remove it first),
+  then follow `docs/RESEARCH_01_SIMPEG_LITE.md` and write the SIMPEG product spec / architecture / DB design / design system.
+
+## 2026-11-27 — Session 1 (continued, D:\government-portfolio)
+
+### Decisions
+- Composer extraction hung in the long temporary path → portfolio moved to `D:\government-portfolio` (user choice).
+  The app copied the files partially (PHP binaries missing) → PHP 8.4.28 re-downloaded (same SHA256) and reconfigured.
+- **User decision: TypeScript on Spacefast for all 10 apps** (free hosting). Spacefast docs read in full
+  (`docs/RESEARCH_SPACEFAST_PLATFORM.md`): Laravel/PHP not supported. Laravel work stopped before any app code was written.
+
+### SIMPEG Lite — built, tested, deployed
+- Stack: Hono + zod API (worker), Vite MPA + Bootstrap 5.3 + Chart.js, jsPDF/write-excel-file, D1-style DB interface with
+  SQLite (local/tests) and mysql2 (parity tests) adapters, dialect-aware migrations, synthetic seed.
+- Features: see `PROJECT_REGISTRY.md`.
+- Tests: 45/45 on SQLite; 42/42 API tests on an isolated MariaDB 10.4 (`.tools/mariadb-test`, port 3307); typecheck clean;
+  `npm audit` 0 vulnerabilities; manual browser checks desktop + mobile.
+- Security review: 3 issues found and fixed (demo-account lock-out, login redirect loop, LIKE escape portability).
+- Spacefast: CLI login approved by the user; Space `simpeg-lite-demo` published (public, noindex), env vars set
+  (SETUP_TOKEN secret via stdin; token kept in `projects/01-simpeg-lite/.setup-token`, git-ignored), seeded, verified.
+  Production-only fixes: 256 bound-parameter limit (v5), ISO date normalisation (v6). Demo data reset afterwards.
+- **Live: https://simpeg-lite-demo.space.fast/**
+
+### Incident (reported to the user)
+- During a tablet-viewport check, a browser batch ran in the tab where the user was signing in to Spacefast with Google:
+  it navigated that tab away and sent one request with the synthetic demo credentials to `accounts.google.com` (HTTP 400).
+  No user data was involved. Rule added to `DEVELOPMENT_STANDARDS.md`: test only in a dedicated tab.
+
+### Blocked
+- User asked for better logos for all apps made with the connected Canva. Both `create-design` and `generate-image`
+  returned `quota_exceeded` (Canva credit quota) on 2026-11-27. Waiting for the user's choice (top up / wait / hand-made SVG).
+
+### Resume point (superseded below)
+1. Logos — done, see next entry.
+2. Git init + GitHub remote (needs user go-ahead; `gh` CLI not installed).
+3. Start Project 02 LaporWarga by copying the SIMPEG skeleton.
+
+## 2026-11-27 — Logos (user chose hand-made SVG after Canva quota error)
+- `brand/build_logos.py` generates, per app, `icon.svg`, `logo.svg`, `logo-on-dark.svg`, `wordmark-on-dark.svg` into
+  `brand/logos/<slug>/` (40 files, all XML-validated). Wordmarks are outlined paths from Plus Jakarta Sans (OFL).
+  Each app has its own palette + glyph (ID card, megaphone bubble, database+chart, archive box, village house,
+  target, map pin, box+QR, queue ticket, gauge). Preview: `brand/preview.html` (serve `brand/` over http).
+- SIMPEG Lite: favicon, sidebar icon and login-page logo replaced (`public/brand/*`), build + tests run,
+  republished as Spacefast v7 (first background publish printed nothing and did not ship; re-run succeeded). Verified live: `/brand/icon.svg` 200 image/svg+xml, favicon 200, login page references `brand/logo-on-dark.svg`, `/api/health` OK.
+
+### Resume point
+1. (Done) v7 live with new logo.
+2. Git init + GitHub remote (needs user go-ahead).
+3. Start Project 02 LaporWarga from the SIMPEG skeleton, using `brand/logos/02-laporwarga/`.
+
+## 2026-11-27 — Project 02 LaporWarga (built + deployed)
+- Code: `projects/02-laporwarga` (SIMPEG skeleton reused). Public submit (guest/anonymous/citizen, honeypot, 5/h per IP,
+  evidence ≤3 files), ticket + one-time tracking code (hash stored), public tracking (throttled, no internal notes),
+  public statistics (trend, SLA compliance), workflow baru→diverifikasi→diproses→selesai/ditolak with role rules,
+  internal notes vs public responses, citizen comments, attachments authz, Excel export, master data, users, audit log.
+- Tests: 36/36 on SQLite and 36/36 on MariaDB 10.4. Typecheck + build clean. Browser QA: landing, submit, track,
+  supervisor verify, dashboards, overdue filter, citizen pages, statistics.
+- **Live: https://laporwarga-demo.space.fast/** (Space `laporwarga-demo`, v1 + env vars; seeded 220 reports; health/stats verified).
+  Setup token in `projects/02-laporwarga/.setup-token` (git-ignored).
+
+### Completed afterwards (same day)
+- Local dev servers, MariaDB and the brand preview server stopped.
+- Live end-to-end check: citizen submission with PDF → tracking → supervisor verify → officer start/note/resolve →
+  citizen view (no internal note) → byte-identical download → RBAC 403 → headers. Demo data reset afterwards.
+- Docs written: README, PRODUCT_SPEC, ARCHITECTURE, DATABASE_DESIGN, API_DOCUMENTATION, DESIGN_SYSTEM, USER_GUIDE,
+  TEST_REPORT, SECURITY_REVIEW, DEPLOYMENT, OPEN_SOURCE_ATTRIBUTIONS. Added demo-account protection test (37/37 SQLite).
+  Removed unused jspdf dependencies. Registry / tracker / roadmap updated.
+
+### Resume point
+1. Git/GitHub for 01 and 02 (needs user go-ahead).
+2. Project 03 SatuData Daerah: dataset catalog, metadata, CSV/Excel upload + validation, approval workflow, charts,
+   downloads, read-only API — reuse the 02 skeleton; logo in `brand/logos/03-satudata-daerah/`.

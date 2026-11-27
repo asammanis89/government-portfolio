@@ -1,0 +1,57 @@
+# Development Standards
+
+Stack (decided 2026-11-27): **TypeScript on Spacefast** — see `PORTFOLIO_MASTER.md` §5.
+Reference implementation of every rule below: `projects/01-simpeg-lite`.
+
+## Environment
+- Node ≥ 22.5 (built-in `node:sqlite`), npm. Spacefast CLI via `npx spacefast …` (no global install needed).
+- Optional MySQL parity tests: isolated MariaDB from XAMPP in `.tools/mariadb-test` (port 3307), see project README.
+- `.tools/php84` (portable PHP 8.4) exists from the initial audit but is not used by the TypeScript projects.
+
+## Project layout (per app)
+```
+index.html, app/*.html      pages (Vite multi-page app)
+src/shared/                 constants + zod schemas used by API and browser
+src/server/                 Hono app, auth, db (adapters, migrations, seed), routes, services
+src/worker.ts               Spacefast Functions entry → built to dist/functions/api/[...rest].js
+src/client/                 lib (api, html templating, layout, exporters) + pages + styles
+tests/                      Vitest API tests
+public/_headers             security headers for static pages
+docs/                       PRODUCT_SPEC, ARCHITECTURE, DATABASE_DESIGN, API_DOCUMENTATION, DESIGN_SYSTEM,
+                            USER_GUIDE, TEST_REPORT, SECURITY_REVIEW, DEPLOYMENT
+```
+
+## Backend rules
+- Every route: input validated with a shared zod schema; 422 with per-field messages on failure.
+- Role checks on the server (`requireRole`) plus record-level checks; never rely on hidden buttons.
+- SQL: parameterised only; identifiers only from fixed maps; LIKE with `ESCAPE '!'` (portable MySQL/SQLite).
+- Schema changes only via versioned migrations (`src/server/db/migrations.ts`), rendered per dialect; never edit an applied migration.
+- Foreign keys with explicit ON DELETE; indexes for every filter/sort column.
+- Multi-statement writes that must succeed together use `atomic()` (`db.batch`, one transaction).
+- Unique-constraint errors mapped to 409 with a field message (match both SQLite column and MySQL constraint names).
+- Audit log for every create/update/delete/login/export/upload/download; never store passwords or file bytes.
+- Unknown errors → generic 500; details only in server logs.
+
+## Frontend rules
+- Render HTML only through the escaping `html` tagged template (`src/client/lib/dom.ts`).
+- No inline scripts (CSP `script-src 'self'`).
+- Required states: loading (skeleton / disabled button with spinner), empty, error (field + toast), success (toast).
+- Accessibility: labelled inputs, `aria-invalid`/`aria-describedby` on errors, skip link, visible focus, charts mirrored as tables.
+- Responsive: check 375 px, 768 px, ≥ 1280 px. Tables use `.table-stack` on phones.
+- Each app gets its own visual identity (palette, typography) documented in `docs/DESIGN_SYSTEM.md`; contrast ratios computed, not guessed.
+
+## Quality gates (must pass before TESTING → SECURITY_REVIEW)
+```bash
+npm run typecheck && npm test && npm run build && npm audit
+TEST_MYSQL_URL=mysql://root:<pw>@127.0.0.1:3307/<db>_test npm test   # MySQL parity
+```
+Plus manual browser checks recorded in `docs/TEST_REPORT.md`. Never record a result that was not produced by a run.
+
+## Browser testing etiquette
+The built-in browser pane may hold the user's own sign-in tabs. Open app tests in a dedicated tab and never run scripts or
+navigate in a tab whose origin is not the app under test.
+
+## Git
+- One repository per project; the master folder ignores `projects/*/node_modules`, `dist`, `.data`, `.tools`.
+- Conventional messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Commit/push only with the user's go-ahead.
+- Never commit `.env*`, `.setup-token`, `.data/`, `dist/`, `node_modules/`, `~/.spacefast/auth.json`.

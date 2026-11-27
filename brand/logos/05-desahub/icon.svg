@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Desa Hub icon">
+<title>Desa Hub</title>
+<defs>
+  <linearGradient id="gi" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#22A35A"/><stop offset="1" stop-color="#0C3D22"/>
+  </linearGradient>
+  <radialGradient id="hi" cx=".22" cy=".12" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#gi)"/>
+<rect width="512" height="512" rx="116" fill="url(#hi)"/>
+<rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="4"/>
+
+  <path d="M256 128l136 110v142a20 20 0 0 1-20 20H140a20 20 0 0 1-20-20V238z" fill="#fff"/>
+  <path d="M96 246L256 116l160 130" fill="none" stroke="#FACC15" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 196c46 12 52 66 0 88-52-22-46-76 0-88z" fill="#22A35A"/>
+  <path d="M256 214v58" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <rect x="222" y="318" width="68" height="82" rx="14" fill="#0C3D22"/>
+  <circle cx="160" cy="330" r="14" fill="#22A35A" opacity=".45"/>
+  <circle cx="352" cy="330" r="14" fill="#22A35A" opacity=".45"/>
+</svg>

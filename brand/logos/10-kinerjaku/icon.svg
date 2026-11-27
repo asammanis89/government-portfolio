@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kinerja Ku icon">
+<title>Kinerja Ku</title>
+<defs>
+  <linearGradient id="gi" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E11D48"/><stop offset="1" stop-color="#4C0519"/>
+  </linearGradient>
+  <radialGradient id="hi" cx=".22" cy=".12" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#gi)"/>
+<rect width="512" height="512" rx="116" fill="url(#hi)"/>
+<rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="4"/>
+
+  <path d="M112 330a144 144 0 0 1 288 0" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" opacity=".35"/>
+  <path d="M112 330a144 144 0 0 1 233-113" fill="none" stroke="#FBBF24" stroke-width="38" stroke-linecap="round"/>
+  <path d="M256 330l64-84" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="256" cy="330" r="28" fill="#fff"/>
+  <circle cx="256" cy="330" r="11" fill="#4C0519"/>
+  <rect x="160" y="384" width="34" height="28" rx="8" fill="#fff" opacity=".55"/>
+  <rect x="208" y="372" width="34" height="40" rx="8" fill="#fff" opacity=".75"/>
+  <rect x="270" y="360" width="34" height="52" rx="8" fill="#fff" opacity=".9"/>
+  <rect x="318" y="344" width="34" height="68" rx="8" fill="#FBBF24"/>
+</svg>

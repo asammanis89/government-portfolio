@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rencana Kita icon">
+<title>Rencana Kita</title>
+<defs>
+  <linearGradient id="gi" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#2E1065"/>
+  </linearGradient>
+  <radialGradient id="hi" cx=".22" cy=".12" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#gi)"/>
+<rect width="512" height="512" rx="116" fill="url(#hi)"/>
+<rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="4"/>
+
+  <circle cx="232" cy="284" r="132" fill="#fff"/>
+  <circle cx="232" cy="284" r="94" fill="#7C3AED"/>
+  <circle cx="232" cy="284" r="58" fill="#fff"/>
+  <circle cx="232" cy="284" r="24" fill="#A3E635"/>
+  <path d="M240 276L380 136" stroke="#2E1065" stroke-width="18" stroke-linecap="round"/>
+  <path d="M380 136V88l44-4-4 44z" fill="#A3E635"/>
+  <path d="M380 136l-20-2 22-44" fill="none"/>
+  <path d="M226 290l34-6-28-28z" fill="#2E1065"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Aset Ku icon">
+<title>Aset Ku</title>
+<defs>
+  <linearGradient id="gi" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#0B1220"/>
+  </linearGradient>
+  <radialGradient id="hi" cx=".22" cy=".12" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#gi)"/>
+<rect width="512" height="512" rx="116" fill="url(#hi)"/>
+<rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="4"/>
+
+  <path d="M236 104l140 70-140 70-140-70z" fill="#fff"/>
+  <path d="M96 174l140 70v156L96 330z" fill="#fff" opacity=".78"/>
+  <path d="M376 174L236 244v156l140-70z" fill="#fff" opacity=".55"/>
+  <path d="M166 139l140 70" stroke="#475569" stroke-width="16" opacity=".5"/>
+  <rect x="300" y="292" width="128" height="128" rx="24" fill="#34D399" stroke="#0B1220" stroke-width="10"/>
+  <g fill="none" stroke="#0B1220" stroke-width="7"><rect x="322" y="314" width="30" height="30" rx="5"/><rect x="376" y="314" width="30" height="30" rx="5"/><rect x="322" y="368" width="30" height="30" rx="5"/></g>
+  <g fill="#0B1220"><rect x="332" y="324" width="10" height="10"/><rect x="386" y="324" width="10" height="10"/><rect x="332" y="378" width="10" height="10"/>
+  <rect x="378" y="370" width="11" height="11"/><rect x="395" y="387" width="11" height="11"/><rect x="395" y="362" width="11" height="11"/></g>
+</svg>
