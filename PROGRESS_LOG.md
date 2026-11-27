@@ -100,6 +100,20 @@ This file is the resume point for any future session.
   Removed unused jspdf dependencies. Registry / tracker / roadmap updated.
 
 ### Resume point
-1. Git/GitHub for 01 and 02 (needs user go-ahead).
-2. Project 03 SatuData Daerah: dataset catalog, metadata, CSV/Excel upload + validation, approval workflow, charts,
+1. Project 03 SatuData Daerah: dataset catalog, metadata, CSV/Excel upload + validation, approval workflow, charts,
    downloads, read-only API — reuse the 02 skeleton; logo in `brand/logos/03-satudata-daerah/`.
+
+## 2026-11-27 — Git & GitHub
+- User choices: commit identity = existing global git config; GitHub CLI via portable download; public repos.
+- `gh` 2.106.0 (official release zip, SHA256 verified against `gh_2.106.0_checksums.txt`) in `.tools/gh/bin/gh.exe`;
+  login via device flow as `asammanis89` (token in Windows keyring); `gh auth setup-git` used as credential helper.
+- Repos (one per project, `.gitattributes` forces LF; staged files scanned: no `.env`, `.setup-token`, DB files, `dist`, tokens):
+  - https://github.com/asammanis89/government-portfolio (master docs, research, `brand/`; ignores `projects/*/`, `.tools/`, `.claude/`)
+  - https://github.com/asammanis89/simpeg-lite
+  - https://github.com/asammanis89/laporwarga
+- Future projects: `git init -b main` in the project folder, then
+  `../../.tools/gh/bin/gh.exe repo create asammanis89/<name> --public --source . --remote origin --push`.
+- Note: GitHub will require 2FA on this account from 2026-12-23 (shown on the account security page).
+
+### Resume point
+1. Project 03 SatuData Daerah (reuse the 02 skeleton; logo in `brand/logos/03-satudata-daerah/`).

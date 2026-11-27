@@ -53,5 +53,5 @@ navigate in a tab whose origin is not the app under test.
 
 ## Git
 - One repository per project; the master folder ignores `projects/*/node_modules`, `dist`, `.data`, `.tools`.
-- Conventional messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Commit/push only with the user's go-ahead.
+- Conventional messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Public repos under `github.com/asammanis89/` (user approved 2026-11-27).
 - Never commit `.env*`, `.setup-token`, `.data/`, `dist/`, `node_modules/`, `~/.spacefast/auth.json`.
