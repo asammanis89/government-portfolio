@@ -131,3 +131,20 @@ This file is the resume point for any future session.
 ### Resume point
 1. Project 04 ArsipDigital (archive classification, metadata, versioning, loan simulation, reports) — reuse the 03 skeleton
    (versions/events/chunks patterns fit document versioning); logo in `brand/logos/04-arsipdigital/`.
+
+## 2026-11-27 — Redesign of 01–03 with the user's design skills
+- User feedback: "API" in SatuData's main nav was unnecessary, and the three apps looked like one template.
+- Ran `ui-ux-pro-max --design-system --persist` per app (MASTER.md committed in each repo) and the `vectorlab-ux-skills:anti-slop`
+  checklist. Each app now has its own concept, shell and type (table in `DEVELOPMENT_STANDARDS.md` → Design process):
+  - 03 SatuData Daerah: statistical bulletin (Newsreader + IBM Plex), masthead + tabs, catalogue as a ruled register.
+    API moved to the footer ("Untuk pengembang") and dataset pages. `/v1/stats` popular list now includes the producer acronym.
+  - 02 LaporWarga: single-column service counter (Atkinson Hyperlegible), dark staff task bar with a collapsible menu.
+  - 01 SIMPEG Lite: Swiss register (square, dense), light sidebar, typographic sign-in page.
+- Checks: typecheck + tests (SIMPEG 45/45, LaporWarga 37/37, SatuData 44/44 on SQLite; MariaDB suites not re-run because no
+  server code changed except one SELECT column in SatuData), builds, anti-slop grep empty, browser QA at 1280 px and 375 px
+  (one gutter overflow found and fixed in SatuData), contrast computed. Republished: SIMPEG v8, LaporWarga v5, SatuData v6;
+  live home pages and `/api/health` verified. All three repos pushed.
+
+### Resume point
+1. Project 04 ArsipDigital — start with the design process in `DEVELOPMENT_STANDARDS.md` (new concept/shell/type), then build
+   (archive classification, metadata, versioning, loan simulation, reports); logo in `brand/logos/04-arsipdigital/`.

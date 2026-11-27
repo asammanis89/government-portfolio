@@ -40,6 +40,25 @@ docs/                       PRODUCT_SPEC, ARCHITECTURE, DATABASE_DESIGN, API_DOC
 - Responsive: check 375 px, 768 px, ≥ 1280 px. Tables use `.table-stack` on phones.
 - Each app gets its own visual identity (palette, typography) documented in `docs/DESIGN_SYSTEM.md`; contrast ratios computed, not guessed.
 
+### Design process (mandatory from 2026-11-27, after user feedback that apps 01–03 looked like one template)
+1. Before writing any page, run the user's design skill:
+   `python <ui-ux-pro-max>/scripts/search.py "<product> <audience> <keywords>" --design-system --persist -p "<App>" --output-dir projects/<nn>-<slug>`
+   (plus `--domain style` / `--domain typography` lookups and `--variance` / `--density` dials as needed). Commit `design-system/<slug>/MASTER.md`.
+2. Pick a **shell that no earlier app uses** and record it in the table below. Change typeface, palette, radius and layout concept,
+   not just colours.
+3. Main navigation lists only tasks the audience performs; developer material (API docs) goes in the footer or on the relevant page.
+4. Run the `vectorlab-ux-skills:anti-slop` checklist before release: no gradient heroes/CTAs, no glass, no cartoon illustrations,
+   no decorative icon circles or pastel pills on static text, icons in inputs only when functional. Grep
+   `radial-gradient|conic-gradient|backdrop-filter|rounded-pill|999px` must be empty.
+5. Record the direction, tokens with computed contrast and the anti-slop result in `docs/DESIGN_SYSTEM.md`.
+
+| App | Concept | Shell | Type | Palette |
+|---|---|---|---|---|
+| 01 SIMPEG Lite | Swiss register, dense | light sidebar with hairline | Plus Jakarta Sans | ink + deep sky `#0c4a6e`, square corners |
+| 02 LaporWarga | service counter, single column | public header + dark staff task bar | Atkinson Hyperlegible | slate + service blue `#0369a1`, yellow focus |
+| 03 SatuData Daerah | statistical bulletin, editorial | masthead + tab row (public and staff) | Newsreader / IBM Plex Sans / IBM Plex Mono | paper + ink, blue `#1e40af`, thin rules |
+| 04–10 | choose new | must differ from all rows above | must differ | must differ |
+
 ## Quality gates (must pass before TESTING → SECURITY_REVIEW)
 ```bash
 npm run typecheck && npm test && npm run build && npm audit
