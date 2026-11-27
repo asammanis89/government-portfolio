@@ -116,4 +116,18 @@ This file is the resume point for any future session.
 - Note: GitHub will require 2FA on this account from 2026-12-23 (shown on the account security page).
 
 ### Resume point
-1. Project 03 SatuData Daerah (reuse the 02 skeleton; logo in `brand/logos/03-satudata-daerah/`).
+1. (Done) Project 03 — see next entry.
+
+## 2026-11-27 — Project 03 SatuData Daerah (built, tested, deployed, pushed)
+- Code `projects/03-satudata-daerah` (skeleton from 02). Shared `src/shared/table.ts` (CSV parser, type inference, Indonesian notation,
+  cleaning, quality score) used by browser and worker; XLSX read in the browser with read-excel-file and converted to CSV;
+  rows stored as typed JSON chunks (200 rows); DCAT-style metadata; producer → walidata workflow with versions; public `/api/v1` with CORS.
+- Python `tools/datacheck.py` (stdlib) mirrors the rules; `tests/parity.test.ts` caught 2 real discrepancies (rounding, dotted thousands) — fixed.
+- Tests: 44/44 SQLite, 44/44 MariaDB, 9/9 Python. Browser QA found 3 UI issues (year formatting, default chart aggregation,
+  misleading locale warning) — fixed. Live: https://satudata-daerah-demo.space.fast/ (seeded, end-to-end checked, demo reset).
+  One transient Spacefast `503 usage_unavailable` observed during live checks.
+- Repo: https://github.com/asammanis89/satudata-daerah
+
+### Resume point
+1. Project 04 ArsipDigital (archive classification, metadata, versioning, loan simulation, reports) — reuse the 03 skeleton
+   (versions/events/chunks patterns fit document versioning); logo in `brand/logos/04-arsipdigital/`.

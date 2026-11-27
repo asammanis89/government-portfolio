@@ -8,7 +8,7 @@ before starting the next. Order follows the master brief.
 |---|---|---|---|
 | 01 | SIMPEG Lite | Employee records, RBAC, Excel/PDF export, audit log | **DEPLOYED 2026-11-27** — https://simpeg-lite-demo.space.fast/ |
 | 02 | LaporWarga | Public complaints, ticketing, assignment, analytics | **DEPLOYED 2026-11-27** — https://laporwarga-demo.space.fast/ |
-| 03 | SatuData Daerah | Dataset catalog, CSV/Excel validation (Python), approval, API | Planned |
+| 03 | SatuData Daerah | Dataset catalog, CSV/Excel validation (Python), approval, API | **DEPLOYED 2026-11-27** — https://satudata-daerah-demo.space.fast/ |
 
 ## Phase 2 — Administration projects
 | # | Project | Focus |

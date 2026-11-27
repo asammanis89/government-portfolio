@@ -6,7 +6,7 @@ Statuses: PLANNED · RESEARCHING · DESIGNING · DEVELOPMENT · TESTING · SECUR
 |---|---|---|---|---|---|---|---|---|---|---|
 | 01 | SIMPEG Lite | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, Spacefast Functions + DB | All core features implemented, docs complete, SVG logo (v7) | 45/45 (SQLite) · 42/42 API (MariaDB 10.4) · browser + live checks | Done 2026-11-27 (3 findings fixed) | Spacefast v7, verified 2026-11-27 | https://simpeg-lite-demo.space.fast/ | https://github.com/asammanis89/simpeg-lite | 2026-11-27 |
 | 02 | LaporWarga | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, Spacefast Functions + DB | All core features implemented, docs complete | 37/37 (SQLite) · 36/36 (MariaDB, before last test) · browser + live checks | Done 2026-11-27 | Spacefast v1+env, verified 2026-11-27 | https://laporwarga-demo.space.fast/ | https://github.com/asammanis89/laporwarga | 2026-11-27 |
-| 03 | SatuData Daerah | PLANNED | TypeScript on Spacefast (+ Python for offline data prep, if useful) | 0% | — | — | — | — | — | 2026-11-27 |
+| 03 | SatuData Daerah | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, read/write-excel-file, Python 3 tool, Spacefast | All core features implemented, docs complete | 44/44 (SQLite) · 44/44 (MariaDB) · 9/9 Python · TS↔Python parity · browser + live checks | Done 2026-11-27 | Spacefast v1+env, verified 2026-11-27 | https://satudata-daerah-demo.space.fast/ | https://github.com/asammanis89/satudata-daerah | 2026-11-27 |
 | 04 | ArsipDigital | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
 | 05 | DesaHub | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
 | 06 | RencanaKita | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
@@ -32,5 +32,11 @@ verification/assignment/reject workflow, officer handling with internal notes vs
 Excel export, role dashboards, categories/districts, accounts, self-registration, audit log, demo reset.
 Remaining: optional email notifications.
 
-## 03–10
+## 03 — SatuData Daerah
+Features: public catalogue (search, topic/producer filters), dataset page (metadata, columns, preview, quick charts, CSV/XLSX/JSON),
+public REST API `/api/v1` with CORS, CSV/Excel upload with shared TS validation + cleaning (Indonesian notation, type inference,
+quality score), producer → walidata workflow with versions, topics/producers, accounts, audit log, Python `tools/datacheck.py` (parity-tested).
+Remaining: optional API keys/rate limits, geospatial formats.
+
+## 04–10
 See `ROADMAP.md`. Not started.

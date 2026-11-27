@@ -41,4 +41,5 @@ Spending money or creating hosting accounts requires the user's explicit approva
 |---|---|---|---|---|---|
 | 01 | SIMPEG Lite | Spacefast Space `simpeg-lite-demo` (team `ardha-team`) | DEPLOYED (v7) | https://simpeg-lite-demo.space.fast/ | 2026-11-27 (API + browser checklist in project `docs/DEPLOYMENT.md`) |
 | 02 | LaporWarga | Spacefast Space `laporwarga-demo` (team `ardha-team`) | DEPLOYED | https://laporwarga-demo.space.fast/ | 2026-11-27 (project `docs/DEPLOYMENT.md`) |
-| 03–10 | — | — | Not started | — | — |
+| 03 | SatuData Daerah | Spacefast Space `satudata-daerah-demo` (team `ardha-team`) | DEPLOYED | https://satudata-daerah-demo.space.fast/ | 2026-11-27 (project `docs/TEST_REPORT.md` → live checks) |
+| 04–10 | — | — | Not started | — | — |
