@@ -165,6 +165,9 @@ This file is the resume point for any future session.
 - Fixed master docs flagged by the graph: SECURITY_STANDARDS (was Laravel/bcrypt), DEVELOPMENT_STANDARDS identity table + mandatory
   theme/motion/Tampilan Situs rules for apps 04–10.
 
+- Revision (same day): user said the dark colours looked "AI" → neutral charcoal dark in all 3 apps, purple/indigo removed,
+  SIMPEG accent saffron. Live: SIMPEG v11, LaporWarga v7, SatuData v9.
+
 ### Resume point
 1. Project 04 ArsipDigital: Pinterest references first, then the design process + mandatory theme/motion/Tampilan Situs modules
    (copy `theme.ts`, `motion.ts`, `site-overrides.ts`, `public/theme-init.js` from app 03).

@@ -57,10 +57,13 @@ step 4 is relaxed for these apps (soft gradients, photo banners and coloured sta
 
 | App | Concept (Pinterest reference) | Shell | Type | Palette (Pinterest) |
 |---|---|---|---|---|
-| 01 SIMPEG Lite | dark HR dashboard, photo banner, colour tiles | dark sidebar with icons | Plus Jakarta Sans | "Indigo Night" `#4338CA/#6366F1` on navy; light variant |
+| 01 SIMPEG Lite | dark HR dashboard, photo banner, colour tiles | dark sidebar with icons | Plus Jakarta Sans | saffron `#E0A526` on neutral charcoal; light variant |
 | 02 LaporWarga | civic portal, photo hero card, service tiles | navy public header + navy staff task bar | Manrope | "Emerald Green" `#081C2D/#1F7A63/#F5F7FA`; dark variant |
 | 03 SatuData Daerah | bright data portal, photo banner, pastel KPI cards | blue pill navigation bar (public + staff) | Poppins + Inter | "Inter" blue `#2563EB/#0F172A/#F7F8FC`; dark variant |
 | 04–10 | choose new (Pinterest first) | must differ | must differ | must differ |
+
+Colour rule (user, 2026-11-28): no "AI look" — dark mode uses neutral charcoal (`#121212` page, `#1c1c1c` cards, `#262626` raised),
+no navy/blue-purple tinted darks, no purple/indigo/violet gradients or coloured glows, no cyan-on-navy accents.
 
 ### Mandatory for every app (from 2026-11-28)
 - Light/dark switch: `public/theme-init.js` in `<head>` + `src/client/lib/theme.ts` (storage key `theme`, event `themechange`).
