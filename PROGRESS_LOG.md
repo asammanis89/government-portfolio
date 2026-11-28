@@ -183,6 +183,13 @@ This file is the resume point for any future session.
   and swallowed aborted cross-page view-transition rejections in `public/theme-init.js`.
 - Live: SIMPEG v12, LaporWarga v8, SatuData v10, ArsipDigital v1 (https://arsipdigital-demo.space.fast/).
 
+- READMEs (4 apps + portfolio repo) rewritten for first impressions: real screenshots taken from local dev with puppeteer-core +
+  installed Chrome (reduced motion, fresh seed), static flow images in each app's colours (mermaid did not render reliably),
+  three large "fitur andalan" shots + compact grid, demo guide; portfolio banner collage (`docs/img/banner.webp`). Verified rendered on
+  github.com (light/dark). New public repo: https://github.com/asammanis89/arsipdigital.
+- Fixes found while doing this: sign-in theme toggle position (all apps), ArsipDigital approve-days ignored by the API (fixed + test),
+  status note optional, `.env.example`, inline code colour (two-colour rule). Live: SIMPEG v13, LaporWarga v9, SatuData v11, ArsipDigital v5.
+
 ### Resume point
 1. Project 05 DesaHub: Pinterest references first, two colours only, mandatory modules (theme, motion, site-overrides, overflow) copied
    from app 04 (newest), design process + team split as for 04.
