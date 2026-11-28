@@ -52,12 +52,23 @@ docs/                       PRODUCT_SPEC, ARCHITECTURE, DATABASE_DESIGN, API_DOC
    `radial-gradient|conic-gradient|backdrop-filter|rounded-pill|999px` must be empty.
 5. Record the direction, tokens with computed contrast and the anti-slop result in `docs/DESIGN_SYSTEM.md`.
 
-| App | Concept | Shell | Type | Palette |
+Update 2026-11-28: the user rejected the editorial/minimal look and chose directions from Pinterest references. The anti-slop grep in
+step 4 is relaxed for these apps (soft gradients, photo banners and coloured stat tiles are the chosen style); keep contrast ≥ 4.5:1 for text.
+
+| App | Concept (Pinterest reference) | Shell | Type | Palette (Pinterest) |
 |---|---|---|---|---|
-| 01 SIMPEG Lite | Swiss register, dense | light sidebar with hairline | Plus Jakarta Sans | ink + deep sky `#0c4a6e`, square corners |
-| 02 LaporWarga | service counter, single column | public header + dark staff task bar | Atkinson Hyperlegible | slate + service blue `#0369a1`, yellow focus |
-| 03 SatuData Daerah | statistical bulletin, editorial | masthead + tab row (public and staff) | Newsreader / IBM Plex Sans / IBM Plex Mono | paper + ink, blue `#1e40af`, thin rules |
-| 04–10 | choose new | must differ from all rows above | must differ | must differ |
+| 01 SIMPEG Lite | dark HR dashboard, photo banner, colour tiles | dark sidebar with icons | Plus Jakarta Sans | "Indigo Night" `#4338CA/#6366F1` on navy; light variant |
+| 02 LaporWarga | civic portal, photo hero card, service tiles | navy public header + navy staff task bar | Manrope | "Emerald Green" `#081C2D/#1F7A63/#F5F7FA`; dark variant |
+| 03 SatuData Daerah | bright data portal, photo banner, pastel KPI cards | blue pill navigation bar (public + staff) | Poppins + Inter | "Inter" blue `#2563EB/#0F172A/#F7F8FC`; dark variant |
+| 04–10 | choose new (Pinterest first) | must differ | must differ | must differ |
+
+### Mandatory for every app (from 2026-11-28)
+- Light/dark switch: `public/theme-init.js` in `<head>` + `src/client/lib/theme.ts` (storage key `theme`, event `themechange`).
+- Motion: `src/client/lib/motion.ts` (GSAP + ScrollTrigger: headline word reveal, card reveal, row stagger, count-up, photo parallax,
+  ripple) + CSS (page view transitions, modal/toast/progress/shake). Everything off under `prefers-reduced-motion`.
+- Admin "Tampilan Situs" page backed by `src/client/lib/site-overrides.ts` (browser-only storage, see SECURITY_STANDARDS).
+- Plain language: no developer jargon in the main UI; API material sits behind "Untuk pengembang aplikasi". Copy passes `humanizer-id`.
+- Work is split by the brief's roles (CTO/PM, UI/UX, Architect, Frontend, Backend, Data, QA, Security, DevOps, Docs).
 
 ## Quality gates (must pass before TESTING → SECURITY_REVIEW)
 ```bash

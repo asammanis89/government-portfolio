@@ -148,3 +148,23 @@ This file is the resume point for any future session.
 ### Resume point
 1. Project 04 ArsipDigital — start with the design process in `DEVELOPMENT_STANDARDS.md` (new concept/shell/type), then build
    (archive classification, metadata, versioning, loan simulation, reports); logo in `brand/logos/04-arsipdigital/`.
+
+## 2026-11-28 — Pinterest redesign, theme switch, GSAP motion, admin "Tampilan Situs" (apps 01–03)
+- User rejected the 2026-11-27 editorial/minimal designs. Pinterest references (no login: 6 + 4 pins visible) → user picked
+  SIMPEG dark navy + colour tiles, SatuData light banner dashboard; LaporWarga navy portal (my pick, user had no preference).
+  Palettes from Pinterest: SIMPEG "Indigo Night", LaporWarga "Emerald Green", SatuData "Inter" blue. Photos from Unsplash (licence + credit
+  in each app's OPEN_SOURCE_ATTRIBUTIONS).
+- Every app: light/dark switch (`public/theme-init.js`, `lib/theme.ts`), GSAP 3.15 + ScrollTrigger motion (`lib/motion.ts`), CSS page
+  transitions/ripple/shake, copy pass with humanizer-id, API jargon moved behind "Untuk pengembang aplikasi".
+- Admin "Tampilan Situs" (`lib/site-overrides.ts` + `app/site.html`): banner/hero photo and texts stored only in the admin's browser
+  (IndexedDB/localStorage), as on the user's desain-web demo; JPEG/PNG/WebP ≤ 2 MB by magic bytes, SVG rejected.
+- Worked as the brief's team: /graphify of the brief + master docs (graphify-out/, git-ignored; brief copy in docs/reference/, git-ignored)
+  gave 10 roles / 9 phases; Architect wrote the shared modules, 3 Frontend subagents built the admin pages in parallel, QA/Security/
+  DevOps/Docs done here. Specs/plans: docs/superpowers/.
+- Tests: SIMPEG 57/57, LaporWarga 49/49, SatuData 56/56 (SQLite); builds ok; npm audit 0. Live: SIMPEG v10, LaporWarga v6, SatuData v8.
+- Fixed master docs flagged by the graph: SECURITY_STANDARDS (was Laravel/bcrypt), DEVELOPMENT_STANDARDS identity table + mandatory
+  theme/motion/Tampilan Situs rules for apps 04–10.
+
+### Resume point
+1. Project 04 ArsipDigital: Pinterest references first, then the design process + mandatory theme/motion/Tampilan Situs modules
+   (copy `theme.ts`, `motion.ts`, `site-overrides.ts`, `public/theme-init.js` from app 03).

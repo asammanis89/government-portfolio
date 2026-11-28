@@ -5,3 +5,7 @@
 /.claude/
 node_modules/
 *.log
+
+# local-only: original brief copy (not published) and graphify output
+/docs/reference/
+/graphify-out/

@@ -11,7 +11,7 @@
 - Collect only fields the workflow needs. No religion, ethnicity, health or family data unless the workflow strictly requires it.
 
 ## Authentication
-- Session auth with hashed passwords (bcrypt, Laravel default). Login throttled (5 attempts/minute per email+IP).
+- Session auth: random token stored as SHA-256 in the DB, cookie HttpOnly/Secure/SameSite=Lax; passwords hashed with PBKDF2-SHA256 (100k iterations, Web Crypto). Login throttled in the DB (5 attempts/minute per email+IP).
 - Session regenerated on login; invalidated on logout.
 - Demo credentials are documented, use `password` style throwaway values, and are seeded only when `APP_ENV != production` **or** `DEMO_MODE=true`.
 - No public self-registration for internal systems.
@@ -25,12 +25,13 @@
 - All input validated with Form Requests (types, lengths, enums, `exists:` for foreign keys).
 - Eloquent / query builder bindings only — no string-concatenated SQL.
 - Blade `{{ }}` escaping; `{!! !!}` forbidden for user content.
-- CSRF token on every state-changing form (Laravel default). State changes never via GET.
+- CSRF: every state-changing request needs the `X-Requested-With: fetch` header and a same-origin `Origin`; state changes never via GET.
 - Mass assignment guarded with explicit `$fillable`.
 
 ## File uploads
 - Whitelist MIME + extension (e.g. `pdf,jpg,jpeg,png`), max size (e.g. 2 MB), validated server-side.
-- Store on the **private** disk (`storage/app/private`), outside the web root; serve through an authorised controller download.
+- Store uploaded files in the database (base64, ≤ 2 MB, type checked from magic bytes), never in a public folder; serve them only through an authorised API route.
+- Demo "Tampilan Situs" images/texts (admin look-and-feel overrides) are kept only in the visitor's browser (IndexedDB/localStorage); JPEG/PNG/WebP only, SVG rejected; nothing is uploaded to the server, so a public demo account cannot change what other visitors see.
 - Generated random filenames; original name kept only as metadata.
 
 ## Secrets & config
