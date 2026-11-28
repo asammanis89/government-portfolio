@@ -168,6 +168,21 @@ This file is the resume point for any future session.
 - Revision (same day): user said the dark colours looked "AI" → neutral charcoal dark in all 3 apps, purple/indigo removed,
   SIMPEG accent saffron. Live: SIMPEG v11, LaporWarga v7, SatuData v9.
 
+
+## 2026-11-28 — Project 04 ArsipDigital (built, tested, deployed) + overflow dropdowns in all apps
+- User rules: **two colours only** from project 04 (picked forest green #1F4D3A + kraft cream #D8C39A); apps 01–03 unchanged in palette.
+- Team flow: Architect (scaffold from app 03, `src/shared/constants.ts`, API contract `docs/API_DOCUMENTATION.md`) → Backend and
+  Frontend subagents in parallel → QA/Security here → DevOps → Docs subagent. Spec: docs/superpowers/specs/2026-11-28-arsipdigital-design.md.
+- Features: uploads (PDF/JPG/PNG ≤ 2 MB, magic bytes) with versions, auto codes `{class}/{unit}/{year}/{seq4}`, access levels
+  biasa/terbatas/rahasia with per-unit rules, loan simulation (one open loan per archive via unique column, overdue computed),
+  reports with Excel/PDF export, dashboard, Tampilan Situs, theme switch, GSAP motion. Shell: narrow icon rail + top bar.
+- Tests: 59/59 SQLite, 59/59 MariaDB 10.4; browser QA (13 pages, create+upload, loan flow, 320/375/1366 px); live checks.
+- User request "buttons that don't fit → dropdown, also on mobile": new `src/client/lib/overflow.ts` in all 4 apps (watches flex rows of
+  buttons/button groups and the nav bars; folds trailing items into "Lainnya", keeps the main action, restores on resize).
+  Also fixed phone overflows (hidden chart tables widening layouts, SatuData header/KPI and topic names, LaporWarga stat cards at 320 px)
+  and swallowed aborted cross-page view-transition rejections in `public/theme-init.js`.
+- Live: SIMPEG v12, LaporWarga v8, SatuData v10, ArsipDigital v1 (https://arsipdigital-demo.space.fast/).
+
 ### Resume point
-1. Project 04 ArsipDigital: Pinterest references first, then the design process + mandatory theme/motion/Tampilan Situs modules
-   (copy `theme.ts`, `motion.ts`, `site-overrides.ts`, `public/theme-init.js` from app 03).
+1. Project 05 DesaHub: Pinterest references first, two colours only, mandatory modules (theme, motion, site-overrides, overflow) copied
+   from app 04 (newest), design process + team split as for 04.
