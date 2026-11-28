@@ -10,6 +10,8 @@ desain, database, API, pengujian, review keamanan, dokumentasi, dan demo yang bi
 ![Hono](https://img.shields.io/badge/Hono-262626?style=flat-square&logo=hono&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap_5.3-262626?style=flat-square&logo=bootstrap&logoColor=white)
 
+<img src="docs/img/banner.webp" alt="Kolase empat aplikasi: SIMPEG Lite, LaporWarga, SatuData Daerah, ArsipDigital" width="100%">
+
 </div>
 
 > **Semua aplikasi adalah demo portofolio independen.** Bukan sistem resmi, tidak berafiliasi dengan instansi mana pun, dan tidak
@@ -67,11 +69,7 @@ Status terbaru ada di [PROJECT_REGISTRY.md](PROJECT_REGISTRY.md) dan [ROADMAP.md
 
 Setiap aplikasi dikerjakan seperti di tim pengembangan sungguhan, dengan peran yang jelas:
 
-```mermaid
-flowchart LR
-  R[Riset] --> S[Spesifikasi] --> D[Desain] --> A[Arsitektur] --> B[Pengembangan]
-  B --> T[Pengujian] --> V[Review keamanan] --> P[Rilis] --> K[Dokumentasi]
-```
+<img src="docs/img/alur-kerja.webp" alt="Sembilan tahap: riset, spesifikasi, desain, arsitektur, pengembangan, pengujian, keamanan, rilis, dokumentasi" width="100%">
 
 - **Desain:** referensi visual dari Pinterest, palet terbatas (aplikasi baru hanya memakai dua warna), tema terang/gelap,
   animasi halus, dan tampilan yang tetap rapi di HP.
