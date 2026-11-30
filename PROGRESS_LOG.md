@@ -193,3 +193,31 @@ This file is the resume point for any future session.
 ### Resume point
 1. Project 05 DesaHub: Pinterest references first, two colours only, mandatory modules (theme, motion, site-overrides, overflow) copied
    from app 04 (newest), design process + team split as for 04.
+
+
+## 2026-11-30 — Project 05 DesaHub (designed with Stitch, built, tested, deployed)
+- Design (user decision 2026-11-30: Pinterest + Google Stitch only, no ui-ux-pro-max). Stitch MCP first failed ("Incompatible auth
+  server") because `~/.claude.json` held a placeholder key; the user set a real key. This session still had the old MCP connection, so
+  Stitch was called through its JSON-RPC endpoint with the configured key (never printed). Three directions for home + form
+  (A terracotta/olive, B stamp red/ochre, C maroon/sage); **user picked C with more maroon**; Stitch then generated sign-in, tracking,
+  dashboard, list, detail and mobile screens. Previews in `projects/05-desahub/docs/design/`. Stitch's extra hue (green checks) and
+  invented claims ("enkripsi", "UU PDP", SOP numbers) were dropped when translating to Vite + Bootstrap.
+- Note for the user: an API key was pasted into the chat once (before it was set in the config). Treat that key as exposed.
+- New shell: maroon top bar + maroon page band, bottom tab bar on phones, master–detail staff list. Fonts Lexend + Public Sans.
+  Image: rice terraces cropped from a Stitch-generated illustration (sign with a real-sounding village name and people cropped out),
+  captioned as AI illustration.
+- Features: 5 letter types with per-type fields, guest/citizen submission with tracking code, workflow with transition token (409 on
+  races), yearly letter numbers issued at signing (UNIQUE year+seq + retry), body snapshot, browser PDF + QR verification page, public
+  tracking with masked names, register + Excel export, dashboard, letter-type editing, accounts, audit log, Tampilan Situs.
+- Tests: 62/62 SQLite, 62/62 MariaDB 10.4.32. The recorded `.tools/mariadb-test` root password is unknown, so a fresh isolated
+  MariaDB instance was initialised in the session scratchpad (127.0.0.1:3307, root without password) for the parity run.
+- Browser QA: the built-in browser pane stayed in "policy check" for localhost, so QA ran in headless Chrome (puppeteer-core, temporary
+  profile): 1366/375/320 px, light + dark, UI flows (guest submit, revision, signature). Fixed 8 layout/validation issues found there.
+  Preview config split into `desahub-api` + `desahub-web` in `.claude/launch.json` (the combined `dev.mjs` did not start Vite in the pane).
+- Public repo https://github.com/asammanis89/desahub; live https://desahub-demo.space.fast/ (v1, 26 live checks, then re-seeded).
+  Spacefast's injected analytics call (`e.spacefast.net`) is blocked by our CSP; left blocked on purpose and documented.
+
+### Resume point
+1. Project 06 RencanaKita: Pinterest + Stitch (make sure the Stitch MCP connects at session start), two colours, mandatory modules
+   from app 05 (newest).
+2. Optional: regenerate the portfolio banner (`docs/img/banner.webp`) with DesaHub included.

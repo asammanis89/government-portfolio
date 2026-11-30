@@ -8,7 +8,7 @@ Statuses: PLANNED · RESEARCHING · DESIGNING · DEVELOPMENT · TESTING · SECUR
 | 02 | LaporWarga | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, Spacefast Functions + DB | All core features implemented, docs complete | 37/37 (SQLite) · 36/36 (MariaDB, before last test) · browser + live checks | Done 2026-11-27 | Spacefast v1+env, verified 2026-11-27 | https://laporwarga-demo.space.fast/ | https://github.com/asammanis89/laporwarga | 2026-11-27 |
 | 03 | SatuData Daerah | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, read/write-excel-file, Python 3 tool, Spacefast | All core features implemented, docs complete | 44/44 (SQLite) · 44/44 (MariaDB) · 9/9 Python · TS↔Python parity · browser + live checks | Done 2026-11-27 | Spacefast v1+env, verified 2026-11-27 | https://satudata-daerah-demo.space.fast/ | https://github.com/asammanis89/satudata-daerah | 2026-11-27 |
 | 04 | ArsipDigital | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP, jsPDF, write-excel-file, Spacefast Functions + DB | All core features (uploads + versions, classification codes, access levels, loans, reports, dashboard), two-colour design | 59/59 (SQLite) · 59/59 (MariaDB 10.4) · browser + live checks | Done 2026-11-28 | Spacefast v1+env, verified 2026-11-28 | https://arsipdigital-demo.space.fast/ | https://github.com/asammanis89/arsipdigital | 2026-11-28 |
-| 05 | DesaHub | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
+| 05 | DesaHub | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP, jsPDF, qrcode, write-excel-file, Spacefast Functions + DB | All core features (online requests, workflow, automatic letter numbers, letter PDF + QR verification, tracking, register, letter types), Stitch design C (maroon + sage) | 62/62 (SQLite) · 62/62 (MariaDB 10.4) · browser 1366/375/320 light+dark · 26 live checks | Done 2026-11-30 | Spacefast v1+env, verified 2026-11-30 | https://desahub-demo.space.fast/ | https://github.com/asammanis89/desahub | 2026-11-30 |
 | 06 | RencanaKita | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
 | 07 | GeoPelayanan | PLANNED | TypeScript on Spacefast + Leaflet | 0% | — | — | — | — | — | 2026-11-27 |
 | 08 | AsetKu | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
@@ -38,5 +38,14 @@ public REST API `/api/v1` with CORS, CSV/Excel upload with shared TS validation 
 quality score), producer → walidata workflow with versions, topics/producers, accounts, audit log, Python `tools/datacheck.py` (parity-tested).
 Remaining: optional API keys/rate limits, geospatial formats.
 
-## 04–10
+## 05 — DesaHub
+Features: public request form for 5 letter types (guest or citizen account, per-type extra fields, optional attachment), tracking code
+and public tracking page (masked name), workflow diajukan → diperiksa → perlu perbaikan/ditolak → menunggu tanda tangan → selesai with
+role checks and a race-safe transition token, automatic yearly letter numbers `{type}/{seq}/DS-CMK/{Roman month}/{year}` issued at
+signing (UNIQUE year+seq, retry), letter body snapshot, browser-generated A4 PDF with QR to the verification page, outgoing-letter
+register with Excel export, staff dashboard, letter-type editing with placeholder check, accounts, audit log, demo reset, Tampilan Situs,
+theme switch, GSAP motion, overflow menus, bottom tab bar on phones.
+Remaining: optional SMS/WhatsApp notifications (out of scope for the demo).
+
+## 06–10
 See `ROADMAP.md`. Not started.

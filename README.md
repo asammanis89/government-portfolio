@@ -5,7 +5,7 @@
 **10 aplikasi web yang terinspirasi alur kerja instansi pemerintah daerah di Indonesia**, dibangun lengkap dari riset sampai rilis:
 desain, database, API, pengujian, review keamanan, dokumentasi, dan demo yang bisa dicoba langsung.
 
-![Proyek selesai](https://img.shields.io/badge/proyek_live-4_dari_10-1F4D3A?style=flat-square)
+![Proyek selesai](https://img.shields.io/badge/proyek_live-5_dari_10-6E2233?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-262626?style=flat-square&logo=typescript&logoColor=white)
 ![Hono](https://img.shields.io/badge/Hono-262626?style=flat-square&logo=hono&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap_5.3-262626?style=flat-square&logo=bootstrap&logoColor=white)
@@ -48,6 +48,15 @@ desain, database, API, pengujian, review keamanan, dokumentasi, dan demo yang bi
       <a href="https://arsipdigital-demo.space.fast/"><b>Coba demo</b></a> · <a href="https://github.com/asammanis89/arsipdigital">Kode</a>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/asammanis89/desahub"><img src="https://raw.githubusercontent.com/asammanis89/desahub/main/docs/screenshots/01-beranda.webp" alt="DesaHub"></a>
+      <h3>05 · DesaHub</h3>
+      Layanan surat desa: ajukan dari HP, lacak dengan kode, nomor surat otomatis saat kepala desa menandatangani, surat PDF dengan kode QR.<br><br>
+      <a href="https://desahub-demo.space.fast/"><b>Coba demo</b></a> · <a href="https://github.com/asammanis89/desahub">Kode</a>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 Setiap demo punya akun contoh di halaman masuknya (kata sandi `Demo12345`), jadi bisa langsung dicoba tanpa mendaftar.
@@ -56,7 +65,6 @@ Setiap demo punya akun contoh di halaman masuknya (kata sandi `Demo12345`), jadi
 
 | # | Aplikasi | Isi singkat |
 |---|---|---|
-| 05 | DesaHub | layanan desa: permohonan surat online, penomoran surat, surat PDF |
 | 06 | RencanaKita | program dan kegiatan, indikator, simulasi anggaran, laporan |
 | 07 | GeoPelayanan | peta fasilitas layanan, impor CSV, validasi koordinat |
 | 08 | AsetKu | aset kantor, kode QR, peminjaman/mutasi, impor-ekspor Excel |
@@ -71,7 +79,7 @@ Setiap aplikasi dikerjakan seperti di tim pengembangan sungguhan, dengan peran y
 
 <img src="docs/img/alur-kerja.webp" alt="Sembilan tahap: riset, spesifikasi, desain, arsitektur, pengembangan, pengujian, keamanan, rilis, dokumentasi" width="100%">
 
-- **Desain:** referensi visual dari Pinterest, palet terbatas (aplikasi baru hanya memakai dua warna), tema terang/gelap,
+- **Desain:** referensi visual dari Pinterest, layar kunci dibuat dulu di Google Stitch (mulai aplikasi 05), palet terbatas (aplikasi baru hanya memakai dua warna), tema terang/gelap,
   animasi halus, dan tampilan yang tetap rapi di HP.
 - **Kualitas:** setiap aplikasi punya tes otomatis yang dijalankan di SQLite dan MariaDB, diuji di browser (desktop dan HP),
   lalu dicek ulang di situs live sebelum dinyatakan selesai.
