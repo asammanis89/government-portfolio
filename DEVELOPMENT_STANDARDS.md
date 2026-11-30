@@ -66,6 +66,15 @@ step 4 is relaxed for these apps (soft gradients, photo banners and coloured sta
 Colour rule (user, 2026-11-28): no "AI look" — dark mode uses neutral charcoal (`#121212` page, `#1c1c1c` cards, `#262626` raised),
 no navy/blue-purple tinted darks, no purple/indigo/violet gradients or coloured glows, no cyan-on-navy accents.
 
+### Design source: Google Stitch (user request 2026-11-30)
+When the Stitch MCP server is connected (`claude mcp add stitch --transport http https://stitch.googleapis.com/mcp
+--header "X-Goog-Api-Key: …" -s user`, key created by the user in Stitch settings and never committed), the UI/UX step is:
+1. Pinterest references → 2. generate the key screens in Stitch (sign-in, dashboard, main list, detail, mobile) with a prompt that
+   states our rules: **two colours only** + neutrals, neutral charcoal dark mode, no purple/indigo/cyan "AI look", no glows,
+   Indonesian copy, synthetic data, demo disclaimer → 3. pick one direction with the user → 4. translate the chosen screens into our
+   stack (Vite + Bootstrap 5.3 + shared modules); Stitch HTML/Tailwind output is a visual reference, not code to paste.
+If Stitch is not connected, continue with Pinterest + ui-ux-pro-max as before.
+
 ### Mandatory for every app (from 2026-11-28)
 - Light/dark switch: `public/theme-init.js` in `<head>` + `src/client/lib/theme.ts` (storage key `theme`, event `themechange`).
 - Motion: `src/client/lib/motion.ts` (GSAP + ScrollTrigger: headline word reveal, card reveal, row stagger, count-up, photo parallax,
