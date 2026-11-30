@@ -44,4 +44,5 @@ Spending money or creating hosting accounts requires the user's explicit approva
 | 03 | SatuData Daerah | Spacefast Space `satudata-daerah-demo` (team `ardha-team`) | DEPLOYED (v10: Pinterest redesign, neutral dark, theme/motion, Tampilan Situs, overflow dropdowns) | https://satudata-daerah-demo.space.fast/ | 2026-11-27 (project `docs/TEST_REPORT.md` → live checks; v6 redesign: home, catalogue, footer API link checked live) |
 | 04 | ArsipDigital | Spacefast Space `arsipdigital-demo` (team `ardha-team`) | DEPLOYED (v1 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://arsipdigital-demo.space.fast/ | 2026-11-28 (health, seed, staff/admin access, download, reports, CSP checked live) |
 | 05 | DesaHub | Spacefast Space `desahub-demo` (team `ardha-team`) | DEPLOYED (v1 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://desahub-demo.space.fast/ | 2026-11-30 (26 live checks incl. sign flow on MySQL, then re-seeded; project `docs/DEPLOYMENT.md`) |
-| 06–10 | — | — | Not started | — | — |
+| 06 | RencanaKita | Spacefast Space `rencanakita-demo` (team `ardha-team`) | DEPLOYED (v1 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://rencanakita-demo.space.fast/ | 2026-11-30 (30 live checks incl. return → fix → verify on MySQL, then re-seeded; project `docs/DEPLOYMENT.md`) |
+| 07–10 | — | — | Not started | — | — |

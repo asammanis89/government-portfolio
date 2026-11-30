@@ -221,3 +221,27 @@ This file is the resume point for any future session.
 1. Project 06 RencanaKita: Pinterest + Stitch (make sure the Stitch MCP connects at session start), two colours, mandatory modules
    from app 05 (newest).
 2. Optional: regenerate the portfolio banner (`docs/img/banner.webp`) with DesaHub included.
+
+
+## 2026-11-30 — Project 06 RencanaKita (designed with Stitch, built, tested, deployed)
+- User request: GSAP, Motion and Lenis are required (plus anything else useful), and the app should carry a regency logo, taken from
+  existing government sites and developed further. Copying a real regency emblem was declined (impersonation risk, SECURITY_STANDARDS);
+  instead an original emblem for the fictional "Kabupaten Contoh" was drawn following the usual parts of a regional emblem (shield, sun
+  with five rays, hills, terraced fields, river, motto ribbon "Rencana Bersama, Hasil Nyata"). Its meaning is explained on the home page.
+- Design: Stitch rounds A–C and D–F were rejected by the user ("terlalu template"). The user asked for real regional-government sites as
+  reference; several were blocked for automated browsing and were skipped. From the patterns that loaded, the user picked
+  **G "Portal Berornamen"** (floating white navbar over a teal ornament band, fan of programme cards, panels with vertical labels).
+  Previews in `projects/06-rencanakita/docs/design/` (rejected ones in `ditolak/`). Fonts: Figtree. Colours: teal `#0F5C57` + gold `#D9A441`.
+- Motion stack: Lenis synced to the GSAP ticker, GSAP ScrollTrigger (pinned quarter section), SplitText (word reveals), Flip (filters),
+  Motion (spring hover/press, `inView`), @formkit/auto-animate (lists). All disabled under prefers-reduced-motion; all bundled from npm.
+- Features: programmes/activities/indicators with simulated ceilings, quarterly reports with evidence, verify/return with note (race-safe
+  transition token), computed activity status, dashboard, Gantt timeline, SVG map of 12 fictional kecamatan, recap + Excel export, budget
+  scenarios, units, accounts, audit log, Tampilan Situs.
+- Tests: 51/51 SQLite, 51/51 MariaDB 10.4.32 (same isolated scratchpad instance on 127.0.0.1:3307). Browser QA in headless Chrome at
+  1366/375/320 px, light + dark, with the return → fix → resubmit → verify flow; layout fixes recorded in the project's TEST_REPORT.
+- Public repo https://github.com/asammanis89/rencanakita; live https://rencanakita-demo.space.fast/ (v1, 30 live checks, then re-seeded).
+  Note: re-seeding on MySQL changes record ids (AUTO_INCREMENT is not reset); documented in the project's DEPLOYMENT.md.
+
+### Resume point
+1. Project 07 GeoPelayanan: Pinterest + Stitch, two colours (must differ from 01–06), mandatory modules from app 06 (newest).
+2. Optional: regenerate the portfolio banner (`docs/img/banner.webp`) with DesaHub and RencanaKita included.

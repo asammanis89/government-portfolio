@@ -61,7 +61,8 @@ step 4 is relaxed for these apps (soft gradients, photo banners and coloured sta
 | 03 SatuData Daerah | bright data portal, photo banner, pastel KPI cards | blue pill navigation bar (public + staff) | Poppins + Inter | "Inter" blue `#2563EB/#0F172A/#F7F8FC`; dark variant |
 | 04 ArsipDigital | archive register, photo sign-in | narrow left icon rail + top bar | Source Serif 4 + Source Sans 3 | **two colours only**: forest green `#1F4D3A` + kraft cream `#D8C39A`, rest neutral |
 | 05 DesaHub | village letter service, Stitch direction C "Kantor Desa Rapi" (user: "more maroon") | maroon top bar + maroon page band; bottom tab bar on phones; master–detail request list | Lexend + Public Sans | **two colours only**: maroon `#6E2233` + sage `#8FA98B`, rest neutral |
-| 06–10 | choose new (Pinterest + Stitch) | must differ | must differ | **two colours only** + neutrals (user rule from 04) |
+| 06 RencanaKita | regional portal pattern (Stitch direction G "Portal Berornamen", after 3 rounds; user: A–F "too template") | floating white navbar over a teal ornament band; panels with vertical labels; top sheet menu on phones | Figtree | **two colours only**: teal `#0F5C57` + gold `#D9A441`, rest neutral |
+| 07–10 | choose new (Pinterest + Stitch) | must differ | must differ | **two colours only** + neutrals (user rule from 04) |
 
 Colour rule (user, 2026-11-28): no "AI look" — dark mode uses neutral charcoal (`#121212` page, `#1c1c1c` cards, `#262626` raised),
 no navy/blue-purple tinted darks, no purple/indigo/violet gradients or coloured glows, no cyan-on-navy accents.

@@ -9,7 +9,7 @@ Statuses: PLANNED · RESEARCHING · DESIGNING · DEVELOPMENT · TESTING · SECUR
 | 03 | SatuData Daerah | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, read/write-excel-file, Python 3 tool, Spacefast | All core features implemented, docs complete | 44/44 (SQLite) · 44/44 (MariaDB) · 9/9 Python · TS↔Python parity · browser + live checks | Done 2026-11-27 | Spacefast v1+env, verified 2026-11-27 | https://satudata-daerah-demo.space.fast/ | https://github.com/asammanis89/satudata-daerah | 2026-11-27 |
 | 04 | ArsipDigital | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP, jsPDF, write-excel-file, Spacefast Functions + DB | All core features (uploads + versions, classification codes, access levels, loans, reports, dashboard), two-colour design | 59/59 (SQLite) · 59/59 (MariaDB 10.4) · browser + live checks | Done 2026-11-28 | Spacefast v1+env, verified 2026-11-28 | https://arsipdigital-demo.space.fast/ | https://github.com/asammanis89/arsipdigital | 2026-11-28 |
 | 05 | DesaHub | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP, jsPDF, qrcode, write-excel-file, Spacefast Functions + DB | All core features (online requests, workflow, automatic letter numbers, letter PDF + QR verification, tracking, register, letter types), Stitch design C (maroon + sage) | 62/62 (SQLite) · 62/62 (MariaDB 10.4) · browser 1366/375/320 light+dark · 26 live checks | Done 2026-11-30 | Spacefast v1+env, verified 2026-11-30 | https://desahub-demo.space.fast/ | https://github.com/asammanis89/desahub | 2026-11-30 |
-| 06 | RencanaKita | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
+| 06 | RencanaKita | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP (ScrollTrigger, SplitText, Flip), Motion, Lenis, auto-animate, write-excel-file, Spacefast Functions + DB | All core features (programmes, activities, indicators, quarterly reports with evidence and verification, dashboard, Gantt timeline, kecamatan map, recap export, budget simulator), Stitch design G "Portal Berornamen" (teal + gold), fictional regency emblem | 51/51 (SQLite) · 51/51 (MariaDB 10.4) · browser 1366/375/320 light+dark · 30 live checks | Done 2026-11-30 | Spacefast v1+env, verified 2026-11-30 | https://rencanakita-demo.space.fast/ | https://github.com/asammanis89/rencanakita | 2026-11-30 |
 | 07 | GeoPelayanan | PLANNED | TypeScript on Spacefast + Leaflet | 0% | — | — | — | — | — | 2026-11-27 |
 | 08 | AsetKu | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
 | 09 | AntrianPintar | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
@@ -47,5 +47,15 @@ register with Excel export, staff dashboard, letter-type editing with placeholde
 theme switch, GSAP motion, overflow menus, bottom tab bar on phones.
 Remaining: optional SMS/WhatsApp notifications (out of scope for the demo).
 
-## 06–10
+## 06 — RencanaKita
+Features: programmes (`P.NN`) and activities (`P.NN.NN`) per unit and fictional kecamatan with simulated ceilings, indicators
+with baseline/target, quarterly reports TW1–TW4 (cumulative progress and realisation that cannot drop, realisation ≤ ceiling, up to
+3 evidence files with magic-byte check), draf → diajukan → diverifikasi/dikembalikan with note and race-safe transition token, computed
+activity status (belum mulai/berjalan/selesai/terlambat), dashboard weighted by ceiling, Gantt timeline with today line, SVG map of
+12 kecamatan, recap by programme/unit/kecamatan with Excel export, budget scenarios ±50 % per programme (never touch ceilings), units,
+accounts, audit log, Tampilan Situs. Original fictional emblem "Kabupaten Contoh" (no real regency logo, by design). Motion stack:
+Lenis + GSAP ScrollTrigger/SplitText/Flip + Motion + auto-animate, all off under reduced motion.
+Remaining: optional RPJMD/Renstra cascading and PDF reports (out of scope for the demo).
+
+## 07–10
 See `ROADMAP.md`. Not started.

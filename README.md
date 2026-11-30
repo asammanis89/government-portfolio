@@ -5,7 +5,7 @@
 **10 aplikasi web yang terinspirasi alur kerja instansi pemerintah daerah di Indonesia**, dibangun lengkap dari riset sampai rilis:
 desain, database, API, pengujian, review keamanan, dokumentasi, dan demo yang bisa dicoba langsung.
 
-![Proyek selesai](https://img.shields.io/badge/proyek_live-5_dari_10-6E2233?style=flat-square)
+![Proyek selesai](https://img.shields.io/badge/proyek_live-6_dari_10-0F5C57?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-262626?style=flat-square&logo=typescript&logoColor=white)
 ![Hono](https://img.shields.io/badge/Hono-262626?style=flat-square&logo=hono&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap_5.3-262626?style=flat-square&logo=bootstrap&logoColor=white)
@@ -55,7 +55,12 @@ desain, database, API, pengujian, review keamanan, dokumentasi, dan demo yang bi
       Layanan surat desa: ajukan dari HP, lacak dengan kode, nomor surat otomatis saat kepala desa menandatangani, surat PDF dengan kode QR.<br><br>
       <a href="https://desahub-demo.space.fast/"><b>Coba demo</b></a> · <a href="https://github.com/asammanis89/desahub">Kode</a>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/asammanis89/rencanakita"><img src="https://raw.githubusercontent.com/asammanis89/rencanakita/main/docs/screenshots/01-beranda.webp" alt="RencanaKita"></a>
+      <h3>06 · RencanaKita</h3>
+      Pemantauan program dan kegiatan daerah: laporan triwulan dengan bukti, verifikasi Bappeda, linimasa Gantt, peta kecamatan, dan simulasi anggaran.<br><br>
+      <a href="https://rencanakita-demo.space.fast/"><b>Coba demo</b></a> · <a href="https://github.com/asammanis89/rencanakita">Kode</a>
+    </td>
   </tr>
 </table>
 
@@ -65,7 +70,6 @@ Setiap demo punya akun contoh di halaman masuknya (kata sandi `Demo12345`), jadi
 
 | # | Aplikasi | Isi singkat |
 |---|---|---|
-| 06 | RencanaKita | program dan kegiatan, indikator, simulasi anggaran, laporan |
 | 07 | GeoPelayanan | peta fasilitas layanan, impor CSV, validasi koordinat |
 | 08 | AsetKu | aset kantor, kode QR, peminjaman/mutasi, impor-ekspor Excel |
 | 09 | AntrianPintar | ambil dan panggil nomor antrean, layar loket, simulasi waktu tunggu |

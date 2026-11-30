@@ -15,7 +15,7 @@ before starting the next. Order follows the master brief.
 |---|---|---|
 | 04 | ArsipDigital | Archive classification, versioning, loan simulation |
 | 05 | DesaHub | Village service requests, letter numbering, PDF letters — **DEPLOYED 2026-11-30** — https://desahub-demo.space.fast/ |
-| 06 | RencanaKita | Programs/activities, indicators, simulated budget, reports |
+| 06 | RencanaKita | Programs/activities, indicators, simulated budget, reports — **DEPLOYED 2026-11-30** — https://rencanakita-demo.space.fast/ |
 
 ## Phase 3 — Operations projects
 | # | Project | Focus |
