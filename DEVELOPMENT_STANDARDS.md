@@ -41,9 +41,8 @@ docs/                       PRODUCT_SPEC, ARCHITECTURE, DATABASE_DESIGN, API_DOC
 - Each app gets its own visual identity (palette, typography) documented in `docs/DESIGN_SYSTEM.md`; contrast ratios computed, not guessed.
 
 ### Design process (mandatory from 2026-11-27, after user feedback that apps 01–03 looked like one template)
-1. Before writing any page, run the user's design skill:
-   `python <ui-ux-pro-max>/scripts/search.py "<product> <audience> <keywords>" --design-system --persist -p "<App>" --output-dir projects/<nn>-<slug>`
-   (plus `--domain style` / `--domain typography` lookups and `--variance` / `--density` dials as needed). Commit `design-system/<slug>/MASTER.md`.
+1. Before writing any page, collect Pinterest references and generate the key screens in Google Stitch (see "Design source" below).
+   Apps 01–04 used the `ui-ux-pro-max` skill here; from app 05 the user dropped it (2026-11-30): **Pinterest + Stitch only**.
 2. Pick a **shell that no earlier app uses** and record it in the table below. Change typeface, palette, radius and layout concept,
    not just colours.
 3. Main navigation lists only tasks the audience performs; developer material (API docs) goes in the footer or on the relevant page.
@@ -66,14 +65,15 @@ step 4 is relaxed for these apps (soft gradients, photo banners and coloured sta
 Colour rule (user, 2026-11-28): no "AI look" — dark mode uses neutral charcoal (`#121212` page, `#1c1c1c` cards, `#262626` raised),
 no navy/blue-purple tinted darks, no purple/indigo/violet gradients or coloured glows, no cyan-on-navy accents.
 
-### Design source: Google Stitch (user request 2026-11-30)
-When the Stitch MCP server is connected (`claude mcp add stitch --transport http https://stitch.googleapis.com/mcp
---header "X-Goog-Api-Key: …" -s user`, key created by the user in Stitch settings and never committed), the UI/UX step is:
+### Design source: Pinterest + Google Stitch only (user decision 2026-11-30; `ui-ux-pro-max` no longer used)
+Stitch is reached through its MCP server (`claude mcp add stitch --transport http https://stitch.googleapis.com/mcp
+--header "X-Goog-Api-Key: …" -s user`, key created by the user in Stitch settings and never committed). The UI/UX step is:
 1. Pinterest references → 2. generate the key screens in Stitch (sign-in, dashboard, main list, detail, mobile) with a prompt that
    states our rules: **two colours only** + neutrals, neutral charcoal dark mode, no purple/indigo/cyan "AI look", no glows,
    Indonesian copy, synthetic data, demo disclaimer → 3. pick one direction with the user → 4. translate the chosen screens into our
    stack (Vite + Bootstrap 5.3 + shared modules); Stitch HTML/Tailwind output is a visual reference, not code to paste.
-If Stitch is not connected, continue with Pinterest + ui-ux-pro-max as before.
+If Stitch is not connected, do research, spec and Pinterest references first, and hold the design step until the user connects
+Stitch (no fallback design skill).
 
 ### Mandatory for every app (from 2026-11-28)
 - Light/dark switch: `public/theme-init.js` in `<head>` + `src/client/lib/theme.ts` (storage key `theme`, event `themechange`).
