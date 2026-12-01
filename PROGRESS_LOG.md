@@ -267,3 +267,15 @@ This file is the resume point for any future session.
 ### Resume point
 1. Project 08 AsetKu: Pinterest + Stitch, two colours (must differ from 01–07), left-sidebar workspace, little text; modules from app 07.
 2. Optional: backport the GET retry on 503 to apps 01–06; regenerate the portfolio banner with apps 05–07.
+
+## 2026-12-01 · Layout audit, DesaHub green, Tentang pages (apps 01–07)
+- Audit of every staff page at 12 widths (1680 → 320 px): menu labels were cut in 03, 05, 06 (links with `overflow:hidden` shrank
+  instead of folding), 03 had an 8 px sideways scroll on phones, 06 log filter "Reset" was cut, 07 tables let visually-hidden header
+  labels escape (page scrolled sideways on phones) and trimmed names with "…". Fixed in all apps: menu links never shrink, the overflow
+  helper also treats a clipped item as overflow and tolerates mixed item heights, `.table-responsive { position: relative }`.
+  Re-audit: 0 findings in all 7 apps.
+- DesaHub: maroon replaced by leaf green `#2D6A3E` + sage (user: "warna hijau saja"); logo, charts, docs and README screenshots updated.
+- New public page `tentang.html` in every app: purpose, before/after, scroll-drawn flow (GSAP ScrollTrigger), roles, feature tiles,
+  screenshot gallery, try-the-demo steps; linked from public nav/footer and sign-in pages, and from each README.
+- All 7 apps tested (57/49/56/59/62/51/49 pass), pushed, deployed and checked live (Tentang pages 200, no sideways scroll at 1440/390,
+  no broken images; RencanaKita admin nav at 1646 px: 0 clipped labels, extra items in "Lainnya").
