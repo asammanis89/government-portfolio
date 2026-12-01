@@ -279,3 +279,15 @@ This file is the resume point for any future session.
   screenshot gallery, try-the-demo steps; linked from public nav/footer and sign-in pages, and from each README.
 - All 7 apps tested (57/49/56/59/62/51/49 pass), pushed, deployed and checked live (Tentang pages 200, no sideways scroll at 1440/390,
   no broken images; RencanaKita admin nav at 1646 px: 0 clipped labels, extra items in "Lainnya").
+
+## 2026-12-01 · Performance pass (apps 01–07)
+- Root cause of the "heavy" feel: `startMotion()`'s MutationObserver called `ScrollTrigger.refresh()` on every DOM change, and refresh
+  adds/removes a measuring `<div>` in `<body>`, so it re-triggered itself every frame (~100 refreshes/s, even idle). Fixed in all apps:
+  the observer disconnects while it works and only reacts to newly added elements (not count-up text, ripples, "Lainnya" moves).
+- Apps 04–07: chart.js (~70 KB gzip) now loads only on pages that draw a chart (`chartLib()` in `lib/ui.ts`).
+- Measured live, dashboard, CPU 4x, 2 s wheel scroll: layouts 495–668 -> 5–86, script 1.8–2.3 s -> 0.16–0.6 s, main-thread task
+  4–5.5 s -> 0.7–2.3 s. RencanaKita home on dev scrolled at ~8 fps (p50 117 ms) before, 60 fps (p50 17 ms) after; Programs page
+  slow frames 65 -> 27. Animations unchanged; all tests pass; charts verified drawing on 04–07.
+- Left as is: one-time first layout (~180 ms real, font + icon font setup), Lenis smooth scroll and the ornament/photo parallax
+  (background-position scrub repaints) in 06 and 01–05. Options if still needed: drop Lenis, move parallax to a transformed layer,
+  subset bootstrap-icons.
