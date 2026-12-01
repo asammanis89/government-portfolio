@@ -20,7 +20,7 @@ before starting the next. Order follows the master brief.
 ## Phase 3 — Operations projects
 | # | Project | Focus |
 |---|---|---|
-| 07 | GeoPelayanan | Leaflet map, facility CSV import, coordinate validation |
+| 07 | GeoPelayanan | Leaflet map, facility CSV import, coordinate validation — **DEPLOYED 2026-12-01** — https://geopelayanan-demo.space.fast/ |
 | 08 | AsetKu | Assets, QR codes, loans/transfers, Excel import/export |
 | 09 | AntrianPintar | Queue issuing/calling, counter display, wait-time simulation |
 | 10 | KinerjaKu | Performance indicators, realization, verification, reports |

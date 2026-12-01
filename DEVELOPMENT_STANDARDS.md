@@ -62,7 +62,8 @@ step 4 is relaxed for these apps (soft gradients, photo banners and coloured sta
 | 04 ArsipDigital | archive register, photo sign-in | narrow left icon rail + top bar | Source Serif 4 + Source Sans 3 | **two colours only**: forest green `#1F4D3A` + kraft cream `#D8C39A`, rest neutral |
 | 05 DesaHub | village letter service, Stitch direction C "Kantor Desa Rapi" (user: "more maroon") | maroon top bar + maroon page band; bottom tab bar on phones; master–detail request list | Lexend + Public Sans | **two colours only**: maroon `#6E2233` + sage `#8FA98B`, rest neutral |
 | 06 RencanaKita | regional portal pattern (Stitch direction G "Portal Berornamen", after 3 rounds; user: A–F "too template") | floating white navbar over a teal ornament band; panels with vertical labels; top sheet menu on phones | Figtree | **two colours only**: teal `#0F5C57` + gold `#D9A441`, rest neutral |
-| 07–10 | choose new (Pinterest + Stitch) | must differ | must differ | **two colours only** + neutrals (user rule from 04) |
+| 07 GeoPelayanan | facility map, Stitch direction A "Peta Lapangan" (of 3) | full-screen map with floating panel + detail drawer; workspace with olive **left sidebar** (grouped, badges, collapsible) | Public Sans + IBM Plex Mono | **two colours only**: burnt orange `#D9622B` (buttons `#B9501F`) + deep olive `#3F4A2A`, rest neutral |
+| 08–10 | choose new (Pinterest + Stitch) | must differ | must differ | **two colours only** + neutrals (user rule from 04) |
 
 Colour rule (user, 2026-11-28): no "AI look" — dark mode uses neutral charcoal (`#121212` page, `#1c1c1c` cards, `#262626` raised),
 no navy/blue-purple tinted darks, no purple/indigo/violet gradients or coloured glows, no cyan-on-navy accents.
@@ -76,6 +77,12 @@ Stitch is reached through its MCP server (`claude mcp add stitch --transport htt
    stack (Vite + Bootstrap 5.3 + shared modules); Stitch HTML/Tailwind output is a visual reference, not code to paste.
 If Stitch is not connected, do research, spec and Pinterest references first, and hold the design step until the user connects
 Stitch (no fallback design skill).
+
+### Layout and copy (user decisions 2026-12-01, from app 07)
+- Workspace (admin/staff) navigation is a **left sidebar**, not a top bar: grouped menu, one icon per item, count badges, collapsible
+  to an icon rail, a drawer from the left on phones.
+- **Little text on screen:** short titles and key numbers; icons, chips, maps and charts instead of explanatory paragraphs; details
+  behind tooltips, drawers or "Tentang" pages. Disclaimers stay one line.
 
 ### Mandatory for every app (from 2026-11-28)
 - Light/dark switch: `public/theme-init.js` in `<head>` + `src/client/lib/theme.ts` (storage key `theme`, event `themechange`).

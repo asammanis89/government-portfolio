@@ -245,3 +245,25 @@ This file is the resume point for any future session.
 ### Resume point
 1. Project 07 GeoPelayanan: Pinterest + Stitch, two colours (must differ from 01–06), mandatory modules from app 06 (newest).
 2. Optional: regenerate the portfolio banner (`docs/img/banner.webp`) with DesaHub and RencanaKita included.
+
+
+## 2026-12-01 — Project 07 GeoPelayanan (designed with Stitch, built, tested, deployed)
+- User requests: the admin side should look different and be easier — **menu on the left**, not on top; and **less text**, more
+  pictures/icons, only the essentials. Both recorded in DEVELOPMENT_STANDARDS ("Layout and copy") and in memory.
+- Design: Stitch MCP connected directly this session. Three directions (A "Peta Lapangan" orange/olive, B "Atlas Cetak" brick/cream,
+  C "Papan Penunjuk Arah" yellow/charcoal); **user picked A**; Stitch then generated the admin dashboard with a left sidebar for A.
+  Previews in `projects/07-geopelayanan/docs/design/`.
+- Map: Leaflet 1.9 + Leaflet.markercluster 2.0 on OpenStreetMap tiles (ODbL attribution on every map; OSMF tile policy: light use,
+  Referer sent, no bulk download). Fictional "Kabupaten Contoh": 8 kecamatan polygons drawn over a rural area of the basemap;
+  126 synthetic facilities. Sensitive category (Rumah Aman) is never shown with coordinates or address.
+- One coordinate rule set (`src/shared/geo.ts`) for the form, the live check and CSV import (decimal comma, DMS refused, regency and
+  kecamatan polygons, swapped lat/lng, precision, duplicates).
+- Tests: 49/49 SQLite, 49/49 MariaDB 10.4.32. MariaDB found `sensitive` as a reserved word (column `is_sensitive`) and a too-short
+  event action column; both fixed. Browser QA in headless Chrome at 1366/375 px, light + dark, with publish/return/report/filter flows.
+- Public repo https://github.com/asammanis89/geopelayanan; live https://geopelayanan-demo.space.fast/ (31 live checks, then re-seeded).
+- Spacefast answers some parallel Worker requests with 503 + Retry-After ("answering as many Worker requests as it can"); the browser
+  API client now retries GET requests. Apps 01–06 do not have this retry yet.
+
+### Resume point
+1. Project 08 AsetKu: Pinterest + Stitch, two colours (must differ from 01–07), left-sidebar workspace, little text; modules from app 07.
+2. Optional: backport the GET retry on 503 to apps 01–06; regenerate the portfolio banner with apps 05–07.

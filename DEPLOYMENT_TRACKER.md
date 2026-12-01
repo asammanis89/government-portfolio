@@ -45,4 +45,5 @@ Spending money or creating hosting accounts requires the user's explicit approva
 | 04 | ArsipDigital | Spacefast Space `arsipdigital-demo` (team `ardha-team`) | DEPLOYED (v1 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://arsipdigital-demo.space.fast/ | 2026-11-28 (health, seed, staff/admin access, download, reports, CSP checked live) |
 | 05 | DesaHub | Spacefast Space `desahub-demo` (team `ardha-team`) | DEPLOYED (v1 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://desahub-demo.space.fast/ | 2026-11-30 (26 live checks incl. sign flow on MySQL, then re-seeded; project `docs/DEPLOYMENT.md`) |
 | 06 | RencanaKita | Spacefast Space `rencanakita-demo` (team `ardha-team`) | DEPLOYED (v1 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://rencanakita-demo.space.fast/ | 2026-11-30 (30 live checks incl. return → fix → verify on MySQL, then re-seeded; project `docs/DEPLOYMENT.md`) |
-| 07–10 | — | — | Not started | — | — |
+| 07 | GeoPelayanan | Spacefast Space `geopelayanan-demo` (team `ardha-team`) | DEPLOYED (v5 + env SETUP_TOKEN/DEMO_MODE/DB_DIALECT, seeded) | https://geopelayanan-demo.space.fast/ | 2026-12-01 (31 live checks incl. publish race and CSV import on MySQL, then re-seeded; project `docs/DEPLOYMENT.md`) |
+| 08–10 | — | — | Not started | — | — |

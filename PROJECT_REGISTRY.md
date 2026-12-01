@@ -10,7 +10,7 @@ Statuses: PLANNED · RESEARCHING · DESIGNING · DEVELOPMENT · TESTING · SECUR
 | 04 | ArsipDigital | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP, jsPDF, write-excel-file, Spacefast Functions + DB | All core features (uploads + versions, classification codes, access levels, loans, reports, dashboard), two-colour design | 59/59 (SQLite) · 59/59 (MariaDB 10.4) · browser + live checks | Done 2026-11-28 | Spacefast v1+env, verified 2026-11-28 | https://arsipdigital-demo.space.fast/ | https://github.com/asammanis89/arsipdigital | 2026-11-28 |
 | 05 | DesaHub | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP, jsPDF, qrcode, write-excel-file, Spacefast Functions + DB | All core features (online requests, workflow, automatic letter numbers, letter PDF + QR verification, tracking, register, letter types), Stitch design C (maroon + sage) | 62/62 (SQLite) · 62/62 (MariaDB 10.4) · browser 1366/375/320 light+dark · 26 live checks | Done 2026-11-30 | Spacefast v1+env, verified 2026-11-30 | https://desahub-demo.space.fast/ | https://github.com/asammanis89/desahub | 2026-11-30 |
 | 06 | RencanaKita | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Chart.js, GSAP (ScrollTrigger, SplitText, Flip), Motion, Lenis, auto-animate, write-excel-file, Spacefast Functions + DB | All core features (programmes, activities, indicators, quarterly reports with evidence and verification, dashboard, Gantt timeline, kecamatan map, recap export, budget simulator), Stitch design G "Portal Berornamen" (teal + gold), fictional regency emblem | 51/51 (SQLite) · 51/51 (MariaDB 10.4) · browser 1366/375/320 light+dark · 30 live checks | Done 2026-11-30 | Spacefast v1+env, verified 2026-11-30 | https://rencanakita-demo.space.fast/ | https://github.com/asammanis89/rencanakita | 2026-11-30 |
-| 07 | GeoPelayanan | PLANNED | TypeScript on Spacefast + Leaflet | 0% | — | — | — | — | — | 2026-11-27 |
+| 07 | GeoPelayanan | DEPLOYED | TypeScript, Hono, Vite, Bootstrap 5.3, Leaflet 1.9 + markercluster (OSM tiles), Papa Parse, Chart.js, GSAP, Spacefast Functions + DB | All core features (public map with clusters, filters, density layer, "near me"; facilities with map picker and live coordinate check; CSV import preview/apply; draft → publish workflow; citizen reports; sensitive locations hidden; CSV/GeoJSON export), Stitch design A (orange + olive), left-sidebar workspace | 49/49 (SQLite) · 49/49 (MariaDB 10.4) · browser 1366/375 light+dark · 31 live checks | Done 2026-12-01 | Spacefast v5+env, verified 2026-12-01 | https://geopelayanan-demo.space.fast/ | https://github.com/asammanis89/geopelayanan | 2026-12-01 |
 | 08 | AsetKu | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
 | 09 | AntrianPintar | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
 | 10 | KinerjaKu | PLANNED | TypeScript on Spacefast | 0% | — | — | — | — | — | 2026-11-27 |
@@ -57,5 +57,15 @@ accounts, audit log, Tampilan Situs. Original fictional emblem "Kabupaten Contoh
 Lenis + GSAP ScrollTrigger/SplitText/Flip + Motion + auto-animate, all off under reduced motion.
 Remaining: optional RPJMD/Renstra cascading and PDF reports (out of scope for the demo).
 
-## 07–10
+## 07 — GeoPelayanan
+Features: public map (Leaflet + OpenStreetMap tiles, clustered category pins, search, category and kecamatan filters, density layer per
+10,000 residents, "Dekat saya" computed in the browser, detail drawer, route link, anonymous "report wrong data"), list view, open-data
+CSV/GeoJSON; staff workspace with a grouped, collapsible left sidebar and count badges; facility form with map picker and live check;
+one coordinate rule set for form and CSV (decimal comma, DMS refused, inside regency and chosen kecamatan, swapped lat/lng, precision,
+duplicates by name 100 m / category 30 m); CSV import preview → apply as drafts; draft → publish/return → deactivate/activate with
+race-safe tokens; citizen report handling; sensitive categories hidden from the public; work map; categories, kecamatan, accounts,
+log, Tampilan Situs. Fictional "Kabupaten Contoh" drawn over a rural area of the basemap.
+Remaining: own tile server for heavier traffic; polygon editing for kecamatan (out of scope for the demo).
+
+## 08–10
 See `ROADMAP.md`. Not started.
